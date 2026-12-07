@@ -1,7 +1,37 @@
 """
-Fitur 2: Tampilkan Daftar Tiket (Native Python)
-Deskripsi: Staf / Pengguna dapat melihat daftar tiket yang tersimpan dalam sistem.
+Fitur 2 & Core Logic Data Tiket (Native Python)
+Deskripsi:
+- Core Logic (manipulasi data murni tanpa riwayat/undo) untuk dipakai oleh F1, F4, F6, dan Undo.
+- Fitur 2: Staf / Pengguna dapat melihat daftar tiket yang tersimpan dalam sistem.
 """
+
+
+def tambah_tiket_inti(daftar_tiket, tiket_baru):
+    """Logika inti: menambahkan dict tiket baru ke daftar_tiket tanpa pencatatan riwayat/undo."""
+    daftar_tiket.append(tiket_baru)
+    return tiket_baru
+
+
+def ubah_status_tiket_inti(tiket_target, status_baru):
+    """Logika inti: memperbarui status pada dict tiket tanpa pencatatan riwayat/undo."""
+    tiket_target["status"] = status_baru
+    return tiket_target
+
+
+def hapus_tiket_inti(daftar_tiket, posisi):
+    """Logika inti: menghapus tiket pada indeks posisi dari daftar_tiket tanpa pencatatan riwayat/undo."""
+    return daftar_tiket.pop(posisi)
+
+
+def sisipkan_tiket_inti(daftar_tiket, posisi, tiket_data):
+    """Logika inti: menyisipkan salinan tiket ke indeks posisi pada daftar_tiket tanpa pencatatan riwayat/undo."""
+    tiket_pulih = tiket_data.copy()
+    if posisi is None or posisi < 0 or posisi > len(daftar_tiket):
+        daftar_tiket.append(tiket_pulih)
+    else:
+        daftar_tiket.insert(posisi, tiket_pulih)
+    return tiket_pulih
+
 
 def penanda(nilai):
     """Mengubah nilai menjadi penanda visual uppercase, misal 'Tinggi' -> '[TINGGI]'."""

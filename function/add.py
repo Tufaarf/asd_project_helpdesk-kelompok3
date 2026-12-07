@@ -4,6 +4,7 @@ Deskripsi: Staf / Pengguna dapat mencatat tiket laporan masalah baru ke dalam si
 """
 
 from .riwayat import catat_riwayat
+from .tiket import tambah_tiket_inti
 from .undo import rekam_undo
 
 JENIS_MASALAH_VALID = {
@@ -87,8 +88,8 @@ def tambah_tiket(daftar_tiket, nama_pelapor_default=None):
         "tanggapan": "-"
     }
 
-    # Menambahkan ke list tiket (Array of Struct)
-    daftar_tiket.append(tiket_baru)
+    # Menambahkan ke list tiket (Array of Struct) melalui fungsi inti
+    tambah_tiket_inti(daftar_tiket, tiket_baru)
 
     # Output konfirmasi sukses
     print(f"\nTiket {kode_input} dari {nama_input} berhasil dicatat.")
