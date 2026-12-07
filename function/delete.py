@@ -4,6 +4,7 @@ Deskripsi: Menghapus tiket dari sistem sesuai hak akses Admin atau Pengguna (Use
 """
 
 from .riwayat import catat_riwayat
+from .undo import rekam_undo
 
 def hapus_tiket(daftar_tiket):
     """
@@ -44,9 +45,12 @@ def hapus_tiket(daftar_tiket):
     konfirmasi = input("\nApakah Anda yakin ingin menghapus tiket ini? (y/n): ").strip().lower()
 
     if konfirmasi == "y":
-        daftar_tiket.remove(tiket_target)
+        posisi = daftar_tiket.index(tiket_target)
+        salinan_tiket = tiket_target.copy()
+        daftar_tiket.pop(posisi)
         print(f"Tiket {tiket_target['kode_tiket']} dari {tiket_target['nama_pelapor']} berhasil dihapus dari sistem.")
         catat_riwayat("HAPUS", tiket_target["kode_tiket"], tiket_target["nama_pelapor"], f"{tiket_target['jenis_masalah']}; {tiket_target['prioritas']}", "-")
+        rekam_undo("HAPUS", tiket_target["kode_tiket"], salinan_tiket, posisi)
     else:
         print("Penghapusan dibatalkan.")
 
@@ -90,8 +94,11 @@ def batalkan_tiket_user(daftar_tiket, nama_user):
     konfirmasi = input("\nApakah Anda yakin ingin membatalkan/menghapus tiket ini? (y/n): ").strip().lower()
 
     if konfirmasi == "y":
-        daftar_tiket.remove(tiket_target)
+        posisi = daftar_tiket.index(tiket_target)
+        salinan_tiket = tiket_target.copy()
+        daftar_tiket.pop(posisi)
         print(f"Tiket {tiket_target['kode_tiket']} berhasil dibatalkan dan dihapus.")
         catat_riwayat("HAPUS", tiket_target["kode_tiket"], tiket_target["nama_pelapor"], f"{tiket_target['jenis_masalah']}; {tiket_target['prioritas']}", "-")
+        rekam_undo("HAPUS", tiket_target["kode_tiket"], salinan_tiket, posisi)
     else:
         print("Pembatalan tiket dibatalkan.")

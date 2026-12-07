@@ -11,6 +11,7 @@ from .filter import filter_tiket
 from .delete import hapus_tiket, batalkan_tiket_user
 from .utils import clear_screen, bersihkan_layar, jeda
 from .riwayat import catat_riwayat, tampilkan_riwayat
+from .undo import Stack, rekam_undo, undo_terakhir, lihat_aksi_terakhir
 
 __all__ = [
     "tambah_tiket",
@@ -29,4 +30,8 @@ __all__ = [
     "jeda",
     "catat_riwayat",
     "tampilkan_riwayat",
+    "Stack",
+    "rekam_undo",
+    "undo_terakhir",
+    "lihat_aksi_terakhir",
 ]

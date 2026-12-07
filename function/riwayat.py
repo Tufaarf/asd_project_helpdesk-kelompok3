@@ -64,6 +64,7 @@ class LinkedListRiwayat:
         jml_tambah = 0
         jml_ubah = 0
         jml_hapus = 0
+        jml_undo = 0
         total = 0
 
         sekarang = self.head
@@ -78,6 +79,8 @@ class LinkedListRiwayat:
                 jml_ubah += 1
             elif aksi == "HAPUS":
                 jml_hapus += 1
+            elif aksi == "UNDO":
+                jml_undo += 1
             total += 1
 
             # Potong teks jika melebihi lebar kolom agar tabel tidak berantakan
@@ -93,7 +96,10 @@ class LinkedListRiwayat:
             sekarang = sekarang.next
 
         print(garis)
-        print(f"Ringkasan: TAMBAH {jml_tambah} | UBAH_STATUS {jml_ubah} | HAPUS {jml_hapus} | Total {total}")
+        print(
+            f"Ringkasan: TAMBAH {jml_tambah} | UBAH_STATUS {jml_ubah} | "
+            f"HAPUS {jml_hapus} | UNDO {jml_undo} | Total {total}"
+        )
 
 
 # Instance tunggal di memori selama program berjalan

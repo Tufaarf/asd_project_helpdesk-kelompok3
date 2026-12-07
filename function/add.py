@@ -4,6 +4,7 @@ Deskripsi: Staf / Pengguna dapat mencatat tiket laporan masalah baru ke dalam si
 """
 
 from .riwayat import catat_riwayat
+from .undo import rekam_undo
 
 JENIS_MASALAH_VALID = {
     "hardware": "Hardware",
@@ -91,5 +92,6 @@ def tambah_tiket(daftar_tiket, nama_pelapor_default=None):
 
     # Output konfirmasi sukses
     print(f"\nTiket {kode_input} dari {nama_input} berhasil dicatat.")
-    catat_riwayat("TAMBAH", kode_input, nama_input, "-", f"{jenis_masalah}; {prioritas}") 
+    catat_riwayat("TAMBAH", kode_input, nama_input, "-", f"{jenis_masalah}; {prioritas}")
+    rekam_undo("TAMBAH", kode_input, "-")
     return True

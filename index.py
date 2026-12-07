@@ -16,6 +16,7 @@ from function.update import update_status_tiket, jawab_tiket
 from function.filter import filter_tiket
 from function.delete import hapus_tiket, batalkan_tiket_user
 from function.riwayat import tampilkan_riwayat
+from function.undo import undo_terakhir, lihat_aksi_terakhir
 
 def menu_user_portal(daftar_tiket):
     """Portal khusus pengguna / pelapor."""
@@ -81,10 +82,12 @@ def menu_admin_portal(daftar_tiket):
         print("6. Tambah Tiket Baru")
         print("7. Hapus Tiket (Khusus Status Selesai)")
         print("8. Tampilkan Riwayat Penanganan Tiket")
+        print("9. Batalkan Aksi Terakhir (Undo)")
+        print("10. Lihat Aksi Terakhir (Peek Undo)")
         print("0. Kembali ke Menu Peran")
         print("=" * 55)
 
-        pilihan = input("Pilih menu (0-7): ").strip()
+        pilihan = input("Pilih menu (0-10): ").strip()
 
         if pilihan == "1":
             clear_screen()
@@ -118,10 +121,20 @@ def menu_admin_portal(daftar_tiket):
             clear_screen()
             tampilkan_riwayat()
             jeda()
+        elif pilihan == "9":
+            clear_screen()
+            print("\n--- FITUR UNDO: BATALKAN AKSI TERAKHIR ---")
+            undo_terakhir(daftar_tiket)
+            jeda()
+        elif pilihan == "10":
+            clear_screen()
+            print("\n--- FITUR UNDO: LIHAT AKSI TERAKHIR ---")
+            lihat_aksi_terakhir()
+            jeda()
         elif pilihan == "0":
             break
         else:
-            print("\n[Error] Pilihan tidak valid. Silakan pilih angka 0 sampai 7.")
+            print("\n[Error] Pilihan tidak valid. Silakan pilih angka 0 sampai 10.")
             jeda("Tekan Enter untuk mencoba lagi...")
 
 
