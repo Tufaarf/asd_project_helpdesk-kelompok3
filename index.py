@@ -17,6 +17,7 @@ from function.filter import filter_tiket
 from function.delete import hapus_tiket, batalkan_tiket_user
 from function.riwayat import tampilkan_riwayat, menu_riwayat_lanjutan
 from function.undo import undo_terakhir, lihat_aksi_terakhir
+from function.antrean import laporkan_masalah
 
 def menu_user_portal(daftar_tiket):
     """Portal khusus pengguna / pelapor."""
@@ -85,10 +86,11 @@ def menu_admin_portal(daftar_tiket):
         print("9. Riwayat Terbaru & Filter Riwayat")
         print("10. Undo Aksi Terakhir")
         print("11. Lihat Aksi Terakhir")
+        print("12. Laporkan Masalah (Masuk Antrean)")
         print("0. Kembali ke Menu Peran")
         print("=" * 55)
 
-        pilihan = input("Pilih menu (0-11): ").strip()
+        pilihan = input("Pilih menu (0-12): ").strip()
 
         if pilihan == "1":
             clear_screen()
@@ -136,10 +138,14 @@ def menu_admin_portal(daftar_tiket):
             print("\n--- FITUR UNDO: LIHAT AKSI TERAKHIR ---")
             lihat_aksi_terakhir()
             jeda()
+        elif pilihan == "12":
+            clear_screen()
+            laporkan_masalah()
+            jeda()
         elif pilihan == "0":
             break
         else:
-            print("\n[Error] Pilihan tidak valid. Silakan pilih angka 0 sampai 11.")
+            print("\n[Error] Pilihan tidak valid. Silakan pilih angka 0 sampai 12.")
             jeda("Tekan Enter untuk mencoba lagi...")
 
 

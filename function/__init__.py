@@ -3,7 +3,7 @@ Package function: Berisi seluruh modul logika fitur Sistem Helpdesk / Tiket Laya
 100% Native Python tanpa library eksternal.
 """
 
-from .add import tambah_tiket
+from .add import tambah_tiket, validasi_jenis_masalah, validasi_prioritas
 from .tiket import (
     lihat_daftar_tiket,
     lihat_tiket_user,
@@ -25,9 +25,18 @@ from .riwayat import (
     menu_riwayat_lanjutan,
 )
 from .undo import Stack, rekam_undo, undo_terakhir, lihat_aksi_terakhir
+from .antrean import (
+    Queue,
+    URUTAN_PRIORITAS,
+    antrean_prioritas,
+    prioritas_berikutnya,
+    laporkan_masalah,
+)
 
 __all__ = [
     "tambah_tiket",
+    "validasi_jenis_masalah",
+    "validasi_prioritas",
     "lihat_daftar_tiket",
     "lihat_tiket_user",
     "tambah_tiket_inti",
@@ -54,4 +63,9 @@ __all__ = [
     "rekam_undo",
     "undo_terakhir",
     "lihat_aksi_terakhir",
+    "Queue",
+    "URUTAN_PRIORITAS",
+    "antrean_prioritas",
+    "prioritas_berikutnya",
+    "laporkan_masalah",
 ]

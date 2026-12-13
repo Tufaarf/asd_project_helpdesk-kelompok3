@@ -21,6 +21,18 @@ PRIORITAS_VALID = {
 }
 
 
+def validasi_jenis_masalah(nilai):
+    """Memvalidasi jenis masalah (case-insensitive) dan mengembalikan format baku atau None."""
+    kunci = str(nilai).strip().lower()
+    return JENIS_MASALAH_VALID.get(kunci)
+
+
+def validasi_prioritas(nilai):
+    """Memvalidasi prioritas (case-insensitive) dan mengembalikan format baku atau None."""
+    kunci = str(nilai).strip().lower()
+    return PRIORITAS_VALID.get(kunci)
+
+
 def tambah_tiket(daftar_tiket, nama_pelapor_default=None):
     """
     Menambahkan tiket baru ke dalam daftar_tiket (Array of Struct / List of Dict).
@@ -54,10 +66,10 @@ def tambah_tiket(daftar_tiket, nama_pelapor_default=None):
     # 3. Input dan Validasi: jenis_masalah
     print("Pilihan Jenis Masalah: Hardware, Software, Jaringan, Lainnya")
     jenis_input = input("Masukkan Jenis Masalah: ").strip()
-    if jenis_input.lower() not in JENIS_MASALAH_VALID:
+    jenis_masalah = validasi_jenis_masalah(jenis_input)
+    if not jenis_masalah:
         print("[Error] Jenis masalah tidak valid! Hanya boleh: Hardware, Software, Jaringan, Lainnya.")
         return False
-    jenis_masalah = JENIS_MASALAH_VALID[jenis_input.lower()]
 
     # 4. Input dan Validasi: deskripsi
     deskripsi_input = input("Masukkan Deskripsi Masalah: ").strip()
@@ -68,10 +80,10 @@ def tambah_tiket(daftar_tiket, nama_pelapor_default=None):
     # 5. Input dan Validasi: prioritas
     print("Pilihan Prioritas: Rendah, Sedang, Tinggi")
     prioritas_input = input("Masukkan Prioritas: ").strip()
-    if prioritas_input.lower() not in PRIORITAS_VALID:
+    prioritas = validasi_prioritas(prioritas_input)
+    if not prioritas:
         print("[Error] Prioritas tidak valid! Hanya boleh: Rendah, Sedang, Tinggi.")
         return False
-    prioritas = PRIORITAS_VALID[prioritas_input.lower()]
 
     # 6. Status otomatis "Menunggu"
     status = "Menunggu"
