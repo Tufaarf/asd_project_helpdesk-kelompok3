@@ -11,6 +11,7 @@ Fitur:
 """
 
 from .riwayat import catat_riwayat
+from .tiket import ubah_status_tiket_inti, hapus_tiket_inti, sisipkan_tiket_inti
 
 
 class Stack:
@@ -102,9 +103,10 @@ def undo_terakhir(daftar_tiket):
 
         nama_pelapor = tiket_target["nama_pelapor"]
         kode_asli = tiket_target["kode_tiket"]
-        daftar_tiket.pop(idx)
+        ringkasan = f"{tiket_target['jenis_masalah']}; {tiket_target['prioritas']}"
+        hapus_tiket_inti(daftar_tiket, idx)
         print(f"Undo berhasil: pencatatan tiket {kode_asli} dari {nama_pelapor} dibatalkan.")
-        catat_riwayat("UNDO", kode_asli, nama_pelapor, "TAMBAH", "Dibatalkan")
+        catat_riwayat("UNDO", kode_asli, nama_pelapor, ringkasan, "-", aksi_dibatalkan="TAMBAH")
         return True
 
     if aksi == "UBAH_STATUS":
@@ -116,12 +118,12 @@ def undo_terakhir(daftar_tiket):
         status_sekarang = tiket_target["status"]
         kode_asli = tiket_target["kode_tiket"]
         nama_pelapor = tiket_target["nama_pelapor"]
-        tiket_target["status"] = data_pulih
+        ubah_status_tiket_inti(tiket_target, data_pulih)
         print(
             f"Undo berhasil: status tiket {kode_asli} dikembalikan "
             f"dari {status_sekarang} menjadi {data_pulih}."
         )
-        catat_riwayat("UNDO", kode_asli, nama_pelapor, status_sekarang, data_pulih)
+        catat_riwayat("UNDO", kode_asli, nama_pelapor, status_sekarang, data_pulih, aksi_dibatalkan="UBAH_STATUS")
         return True
 
     if aksi == "HAPUS":
@@ -130,15 +132,12 @@ def undo_terakhir(daftar_tiket):
             return False
 
         posisi = entri.get("posisi")
-        if posisi is None or posisi < 0:
-            posisi = len(daftar_tiket)
-
-        tiket_pulih = data_pulih.copy()
-        daftar_tiket.insert(posisi, tiket_pulih)
+        tiket_pulih = sisipkan_tiket_inti(daftar_tiket, posisi, data_pulih)
         kode_asli = tiket_pulih["kode_tiket"]
         nama_pelapor = tiket_pulih["nama_pelapor"]
+        ringkasan = f"{tiket_pulih['jenis_masalah']}; {tiket_pulih['prioritas']}"
         print(f"Undo berhasil: tiket {kode_asli} dari {nama_pelapor} dikembalikan ke sistem.")
-        catat_riwayat("UNDO", kode_asli, nama_pelapor, "Dihapus", "Dikembalikan")
+        catat_riwayat("UNDO", kode_asli, nama_pelapor, "-", ringkasan, aksi_dibatalkan="HAPUS")
         return True
 
     print(f"[Error] Jenis aksi undo '{aksi}' tidak dikenali.")
