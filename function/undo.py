@@ -44,9 +44,19 @@ class Stack:
         """Mengembalikan jumlah elemen yang tersimpan di dalam stack."""
         return len(self._items)
 
+    def clear(self):
+        """Mengosongkan seluruh isi stack menggunakan pop() berulang."""
+        while not self.is_empty():
+            self.pop()
+
 
 # Instance tunggal stack undo di memori selama program berjalan
 stack_undo = Stack()
+
+
+def kosongkan_undo():
+    """Mengosongkan stack undo tanpa mengganti instance stack_undo."""
+    stack_undo.clear()
 
 
 def rekam_undo(aksi, kode_tiket, data_pulih, posisi=None):

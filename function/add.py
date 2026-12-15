@@ -33,6 +33,12 @@ def validasi_prioritas(nilai):
     return PRIORITAS_VALID.get(kunci)
 
 
+def kode_tiket_sudah_ada(daftar_tiket, kode_tiket):
+    """Mengembalikan True jika kode_tiket sudah ada di daftar_tiket (case-insensitive)."""
+    target = str(kode_tiket).strip().lower()
+    return any(tiket["kode_tiket"].strip().lower() == target for tiket in daftar_tiket)
+
+
 def tambah_tiket(daftar_tiket, nama_pelapor_default=None):
     """
     Menambahkan tiket baru ke dalam daftar_tiket (Array of Struct / List of Dict).
@@ -48,10 +54,9 @@ def tambah_tiket(daftar_tiket, nama_pelapor_default=None):
         return False
 
     # Validasi duplikasi kode tiket (case-insensitive)
-    for tiket in daftar_tiket:
-        if tiket["kode_tiket"].strip().lower() == kode_input.lower():
-            print(f"[Error] Kode tiket '{kode_input}' sudah ada dalam sistem. Kode tidak boleh duplikat.")
-            return False
+    if kode_tiket_sudah_ada(daftar_tiket, kode_input):
+        print(f"[Error] Kode tiket '{kode_input}' sudah ada dalam sistem. Kode tidak boleh duplikat.")
+        return False
 
     # 2. Input dan Validasi: nama_pelapor
     if nama_pelapor_default:

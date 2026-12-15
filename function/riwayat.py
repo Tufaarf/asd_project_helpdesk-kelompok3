@@ -72,6 +72,7 @@ class LinkedListRiwayat:
         print(garis)
 
         jml_tambah = 0
+        jml_tambah_antrean = 0
         jml_ubah = 0
         jml_hapus = 0
         jml_undo = 0
@@ -81,6 +82,8 @@ class LinkedListRiwayat:
             aksi = d["aksi"]
             if aksi == "TAMBAH":
                 jml_tambah += 1
+            elif aksi == "TAMBAH_ANTREAN":
+                jml_tambah_antrean += 1
             elif aksi == "UBAH_STATUS":
                 jml_ubah += 1
             elif aksi == "HAPUS":
@@ -102,8 +105,8 @@ class LinkedListRiwayat:
 
         print(garis)
         print(
-            f"Ringkasan: TAMBAH {jml_tambah} | UBAH_STATUS {jml_ubah} | "
-            f"HAPUS {jml_hapus} | UNDO {jml_undo} | Total {total}"
+            f"Ringkasan: TAMBAH {jml_tambah} | TAMBAH_ANTREAN {jml_tambah_antrean} | "
+            f"UBAH_STATUS {jml_ubah} | HAPUS {jml_hapus} | UNDO {jml_undo} | Total {total}"
         )
 
     def tampilkan_semua(self):
@@ -215,10 +218,10 @@ def menu_riwayat_lanjutan():
     if pilihan == "1":
         tampilkan_riwayat_terbalik()
     elif pilihan == "2":
-        print("Pilihan Aksi: TAMBAH, UBAH_STATUS, HAPUS, UNDO")
+        print("Pilihan Aksi: TAMBAH, TAMBAH_ANTREAN, UBAH_STATUS, HAPUS, UNDO")
         aksi_input = input("Masukkan jenis aksi: ").strip().upper()
-        if aksi_input not in ("TAMBAH", "UBAH_STATUS", "HAPUS", "UNDO"):
-            print("[Error] Jenis aksi tidak valid! Pilih: TAMBAH, UBAH_STATUS, HAPUS, atau UNDO.")
+        if aksi_input not in ("TAMBAH", "TAMBAH_ANTREAN", "UBAH_STATUS", "HAPUS", "UNDO"):
+            print("[Error] Jenis aksi tidak valid! Pilih: TAMBAH, TAMBAH_ANTREAN, UBAH_STATUS, HAPUS, atau UNDO.")
             return
         filter_riwayat(jenis_aksi=aksi_input)
     elif pilihan == "3":
