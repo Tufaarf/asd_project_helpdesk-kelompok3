@@ -2,8 +2,9 @@
 Modul Riwayat Penanganan Tiket (Tahap 2 & Integrasi U4 - Doubly Linked List)
 Fitur R1: Catat Riwayat Otomatis (permanen, append-only)
 Fitur R2: Tampilkan Seluruh Riwayat (terlama ke terbaru + ringkasan per aksi termasuk UNDO)
-Fitur R3: Tampilkan Riwayat Terbaru ke Terlama (traversal mundur via tail -> prev)
-Fitur R4: Filter Riwayat Berdasarkan Jenis Aksi atau Kode Tiket
+Fitur R3: Tampilkan Riwayat Satu Tiket (filter berdasarkan kode tiket)
+Fitur R4: Tampilkan N Catatan Terbaru (traversal mundur via tail -> prev, N divalidasi)
+Tambahan: Tampilkan Riwayat Terbalik dan Filter berdasarkan Jenis Aksi
 """
 
 from datetime import datetime
@@ -127,6 +128,16 @@ class LinkedListRiwayat:
             sekarang = sekarang.prev
         self._cetak_tabel(hasil, "RIWAYAT PENANGANAN TIKET (TERBARU -> TERLAMA)")
 
+    def ambil_terbaru(self, n):
+        """Fitur R4: Mengambil n catatan terbaru, mulai dari tail lalu mundur lewat prev.
+        Hanya berjalan n langkah (O(n)), tidak menelusuri seluruh list dari head."""
+        hasil = []
+        sekarang = self.tail
+        while sekarang is not None and len(hasil) < n:
+            hasil.append(sekarang.data)
+            sekarang = sekarang.prev
+        return hasil
+
     def filter_catatan(self, jenis_aksi=None, kode_tiket=None):
         """Fitur R4: Menyaring catatan berdasarkan jenis aksi dan/atau kode tiket."""
         hasil = []
@@ -203,17 +214,40 @@ def filter_riwayat(jenis_aksi=None, kode_tiket=None):
     )
 
 
+def tampilkan_riwayat_terbaru(n_input):
+    """Fitur R4: Menampilkan N catatan terbaru (terbaru -> terlama) dengan validasi input N."""
+    teks = str(n_input).strip()
+    if not teks:
+        print("[Error] Jumlah catatan (N) tidak boleh kosong.")
+        return False
+    if not teks.isdigit():
+        print("[Error] N harus berupa bilangan bulat positif (tanpa huruf, tanda minus, atau desimal).")
+        return False
+    n = int(teks)
+    if n < 1:
+        print("[Error] N harus lebih besar dari 0.")
+        return False
+
+    total = daftar_riwayat.nomor_terakhir
+    if n > total:
+        print(f"[Info] N={n} melebihi jumlah riwayat ({total}). Ditampilkan semua catatan.")
+    hasil = daftar_riwayat.ambil_terbaru(n)
+    daftar_riwayat._cetak_tabel(hasil, f"{len(hasil)} CATATAN RIWAYAT TERBARU (TERBARU -> TERLAMA)")
+    return True
+
+
 def menu_riwayat_lanjutan():
-    """Antarmuka interaktif untuk Fitur R3 (urutan terbaru) & R4 (filter riwayat)."""
+    """Antarmuka interaktif untuk R3 (riwayat per tiket), R4 (N terbaru), urutan terbalik, dan filter aksi."""
     print("\n--- RIWAYAT TERBARU & FILTER RIWAYAT ---")
     if daftar_riwayat.head is None:
         print("Belum ada riwayat.")
         return
 
-    print("1. Tampilkan Riwayat Terbaru -> Terlama (R3)")
-    print("2. Filter Riwayat Berdasarkan Jenis Aksi (R4)")
-    print("3. Filter Riwayat Berdasarkan Kode Tiket (R4)")
-    pilihan = input("Pilih mode (1-3): ").strip()
+    print("1. Tampilkan Seluruh Riwayat Terbaru -> Terlama")
+    print("2. Filter Riwayat Berdasarkan Jenis Aksi")
+    print("3. Filter Riwayat Berdasarkan Kode Tiket (R3)")
+    print("4. Tampilkan N Catatan Terbaru (R4)")
+    pilihan = input("Pilih mode (1-4): ").strip()
 
     if pilihan == "1":
         tampilkan_riwayat_terbalik()
@@ -230,5 +264,8 @@ def menu_riwayat_lanjutan():
             print("[Error] Kode tiket tidak boleh kosong.")
             return
         filter_riwayat(kode_tiket=kode_input)
+    elif pilihan == "4":
+        n_input = input("Masukkan jumlah catatan terbaru (N): ")
+        tampilkan_riwayat_terbaru(n_input)
     else:
-        print("[Error] Pilihan tidak valid. Masukkan angka 1 sampai 3.")
+        print("[Error] Pilihan tidak valid. Masukkan angka 1 sampai 4.")
